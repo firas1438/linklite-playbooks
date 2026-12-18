@@ -3,3 +3,15 @@
   become: true
   roles:
     - common
+
+- name: Set up the control plane
+  hosts: control
+  become: true
+  roles:
+    - k3s_server
+
+- name: Set up the workers
+  hosts: workers
+  become: true
+  roles:
+    - k3s_agent
